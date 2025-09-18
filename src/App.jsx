@@ -1,4 +1,4 @@
-import React, { use, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import "./App.css";
 import InputContainer from "./components/InputContainer";
 import TaskContainer from "./components/TaskContainer";
@@ -39,7 +39,15 @@ function App() {
       setcompleted(completed-1);
     }
   }
-
+  useEffect(()=>{
+    localStorage.setItem("tasks",JSON.stringify(task))
+  },[task])
+  useEffect(()=>{
+    const tasks=JSON.parse(localStorage.getItem("tasks"));
+    settask(tasks)
+    setcount(tasks.length);
+  setcompleted(tasks.filter(task => task.completed).length);
+  },[])
   return (
     <>
       <main>

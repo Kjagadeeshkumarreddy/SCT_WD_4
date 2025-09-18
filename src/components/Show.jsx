@@ -1,6 +1,6 @@
 import React from 'react'
 
-function show({content}) {
+function Show({content}) {
   return (
     <div className="show">
         {content}
@@ -8,4 +8,4 @@ function show({content}) {
   )
 }
 
-export default show
+export default Show
